@@ -4,3 +4,5 @@ tooltip:
   en_us: "Find and replace text in non-template Revit view names only."
 author: "Rohit Jain | Collab Studio LLP"
 min_revit_version: "2024"
+context: doc-project
+help_url: "https://github.com/itsrohitjain/RevitTextTools/blob/main/README.md"
