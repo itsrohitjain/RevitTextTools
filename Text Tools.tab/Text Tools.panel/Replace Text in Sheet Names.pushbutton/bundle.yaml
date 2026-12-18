@@ -4,3 +4,5 @@ tooltip:
   en_us: "Find and replace text in sheet names only. Sheet numbers are not changed."
 author: "Rohit Jain | Collab Studio LLP"
 min_revit_version: "2024"
+context: doc-project
+help_url: "https://github.com/itsrohitjain/RevitTextTools/blob/main/README.md"
