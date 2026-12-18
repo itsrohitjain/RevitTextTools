@@ -1,0 +1,6 @@
+title:
+  en_us: "Replace Text in View Names"
+tooltip:
+  en_us: "Find and replace text in non-template Revit view names only."
+author: "Rohit Jain | Collab Studio LLP"
+min_revit_version: "2024"
