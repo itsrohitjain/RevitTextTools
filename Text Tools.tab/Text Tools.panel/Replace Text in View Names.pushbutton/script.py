@@ -24,7 +24,7 @@ clr.AddReference("PresentationCore")
 clr.AddReference("PresentationFramework")
 clr.AddReference("WindowsBase")
 
-from System import Boolean, Int32, String
+from System import Boolean, Int64, String
 from System.Data import DataTable
 from pyrevit import revit, DB, forms, script
 
@@ -217,7 +217,7 @@ class FindReplaceWindow(forms.WPFWindow):
         self.rows.Columns.Add("Location", String)
         self.rows.Columns.Add("Before", String)
         self.rows.Columns.Add("After", String)
-        self.rows.Columns.Add("ElementId", Int32)
+        self.rows.Columns.Add("ElementId", Int64)
         self.PreviewGrid.ItemsSource = self.rows.DefaultView
         self.FindBox.Text = ""
         self.FindBox.ToolTip = "Enter the word or phrase to find"
@@ -243,7 +243,7 @@ class FindReplaceWindow(forms.WPFWindow):
         row["Location"] = location
         row["Before"] = before
         row["After"] = after
-        row["ElementId"] = element.Id.IntegerValue
+        row["ElementId"] = element.Id.Value
         self.rows.Rows.Add(row)
 
     def find_clicked(self, sender, args):
@@ -277,7 +277,7 @@ class FindReplaceWindow(forms.WPFWindow):
                         self._add(sheet, "Sheet name",
                                   "Sheet {}".format(sheet.SheetNumber), before, after)
                 except Exception as ex:
-                    logger.debug("Sheet search issue: {}".format(ex))
+                    logger.exception("Sheet search issue")
         else:
             views = (DB.FilteredElementCollector(doc)
                      .OfClass(DB.View)
@@ -291,9 +291,9 @@ class FindReplaceWindow(forms.WPFWindow):
                     if self._contains(before, find_text, match_case):
                         after = self._replace(before, find_text, replacement, match_case)
                         self._add(view, "View name",
-                                  "View ID {}".format(view.Id.IntegerValue), before, after)
+                                  "View ID {}".format(view.Id.Value), before, after)
                 except Exception as ex:
-                    logger.debug("View search issue: {}".format(ex))
+                    logger.exception("View search issue")
 
         count = self.rows.Rows.Count
         self.StatusText.Text = "{} match(es) found.".format(count)
@@ -346,7 +346,7 @@ class FindReplaceWindow(forms.WPFWindow):
         with revit.Transaction("Find and Replace Sheet/View Names"):
             for row in chosen:
                 try:
-                    element = doc.GetElement(DB.ElementId(int(row["ElementId"])))
+                    element = doc.GetElement(DB.ElementId(Int64(row["ElementId"])))
                     before = str(row["Before"])
                     after = str(row["After"])
                     if element is None:
