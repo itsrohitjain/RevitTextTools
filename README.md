@@ -3,7 +3,7 @@
 **Developed by:** Rohit Jain  
 **Published by:** Collab Studio LLP  
 **Initial release date:** 18 December 2026  
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 Revit Text Tools is a community extension for Autodesk Revit running under pyRevit.
 
@@ -24,13 +24,17 @@ The two custom renaming tools provide a results list, individual approval checkb
 ## Install manually
 
 1. Install pyRevit from its official website: https://www.pyrevitlabs.io/
-2. Download the latest `RevitTextTools-Install.zip` from the GitHub Releases page.
+2. Download the latest install ZIP from the GitHub Releases page. The ZIP root
+   contains the folder `RevitTextTools.extension`.
 3. Close Revit.
-4. Extract `TextTools.extension` into `%APPDATA%\\pyRevit\\Extensions`.
+4. Extract `RevitTextTools.extension` into
+   `%APPDATA%\\pyRevit\\Extensions`.
 5. Start Revit and click **pyRevit → Reload**.
 6. The **Text Tools** tab should appear.
 
-You can also install the extension from its Git URL using pyRevit's Extension Manager after this repository is public.
+You can also install the extension from
+`https://github.com/itsrohitjain/RevitTextTools.git` using pyRevit's Extension
+Manager or `pyrevit extend`.
 
 ## Safety and scope
 
@@ -41,7 +45,11 @@ You can also install the extension from its Git URL using pyRevit's Extension Ma
 
 ## Known validation status
 
-This source package is assembled from the working development bundle supplied by the author. It has **not yet been independently tested across Revit versions, pyRevit engines, or clean installations**. Please report compatibility issues with the Revit version, pyRevit version/engine, and error traceback.
+The Revit API compatibility update uses 64-bit ElementId values for Revit
+2024 and later. The changes have been statically reviewed, but the extension
+has **not yet been independently tested in clean Revit 2024, 2025, 2026, or
+2027 installations**. Please report compatibility issues with the Revit
+version, pyRevit version/engine, and error traceback.
 
 ## Authorship
 
