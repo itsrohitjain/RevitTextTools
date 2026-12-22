@@ -3,7 +3,7 @@
 **Developed by:** Rohit Jain  
 **Published by:** Collab Studio LLP  
 **Initial release date:** 18 December 2026  
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 Revit Text Tools is a community extension for Autodesk Revit running under pyRevit.
 
@@ -11,9 +11,10 @@ Revit Text Tools is a community extension for Autodesk Revit running under pyRev
 
 1. **Replace Text in Sheet Names** — searches and replaces text in sheet names. Sheet numbers are not changed.
 2. **Replace Text in View Names** — searches and replaces text in non-template view names.
-3. **Find & Replace** — posts Revit's native `FindOrReplace` command.
+3. **Replace Text in Family Names** — searches loaded family names and family type names, including system-family types. Search works with no replacement text; enter replacement text to enable renaming.
+4. **Find & Replace** — posts Revit's native `FindOrReplace` command.
 
-The two custom renaming tools provide a results list, individual approval checkboxes, a before/after preview, and a confirmation step. Review the proposed changes before approving them.
+The custom renaming tools show matching items, individual approval checkboxes, a before/after preview, and a confirmation step. Review proposed changes before approving them.
 
 ## Requirements
 
@@ -36,12 +37,13 @@ You can also install the extension from its Git URL using pyRevit's Extension Ma
 
 - Sheet tool: sheet names only; does not change sheet numbers.
 - View tool: non-template view names only.
+- Family tool: loaded family names and family type names only; does not change instances or type parameters.
 - Native command: delegates to Revit's own Find & Replace implementation.
 - Always test on a copy of a project and review the preview before approving changes.
 
 ## Known validation status
 
-This source package is assembled from the working development bundle supplied by the author. It has **not yet been independently tested across Revit versions, pyRevit engines, or clean installations**. Please report compatibility issues with the Revit version, pyRevit version/engine, and error traceback.
+The family-type search and rename flow has been exercised in a Revit 2024 project. The extension has **not yet been independently tested across Revit versions, pyRevit engines, or clean installations**. Please report compatibility issues with the Revit version, pyRevit version/engine, and error traceback.
 
 ## Authorship
 

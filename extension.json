@@ -1,6 +1,6 @@
 {
   "name": "RevitTextTools",
-  "description": "Utilities to find and replace wording in Revit sheet names and non-template view names, plus a launcher for Revit's native Find & Replace command.",
+  "description": "Utilities to find and replace text in Revit sheet names, non-template view names, loaded family names, and family type names, plus a launcher for Revit's native Find & Replace command.",
   "author": "Rohit Jain | Collab Studio LLP",
   "url": "https://github.com/itsrohitjain/RevitTextTools",
   "website": "https://github.com/itsrohitjain/RevitTextTools",
